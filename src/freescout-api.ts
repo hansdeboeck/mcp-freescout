@@ -325,7 +325,9 @@ export class FreeScoutAPI {
         clearTimeout(timeoutId);
 
         if (error instanceof Error && error.name === 'AbortError') {
-          throw new Error(`FreeScout API timeout after ${this.retryOptions.timeout}ms`);
+          throw new Error(`FreeScout API timeout after ${this.retryOptions.timeout}ms`, {
+            cause: error,
+          });
         }
 
         throw error;
